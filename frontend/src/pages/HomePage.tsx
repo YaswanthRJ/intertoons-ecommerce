@@ -21,7 +21,7 @@ function HomePage() {
     category: selectedCategory,
     sort,
     page: currentPage,
-    limit: 5,
+    limit: 8,
     search: debouncedSearch,
   });
 
