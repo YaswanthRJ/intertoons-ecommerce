@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useDebounce from '../hooks/useDebounce';
 import useCategories from '../hooks/useCategories';
 import useProducts from '../hooks/useProducts';
@@ -25,6 +25,18 @@ function HomePage() {
     search: debouncedSearch,
   });
 
+  // Tracks whether a page-change-triggered scroll is waiting on the new
+  // products to finish loading, so we don't scroll while the old page's
+  // content (and its layout height) is still on screen.
+  const pendingScroll = useRef(false);
+
+  useEffect(() => {
+    if (!loading && pendingScroll.current) {
+      pendingScroll.current = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, [loading]);
+
   function handleSearch(value: string) {
     setSearchTerm(value);
     setCurrentPage(1);
@@ -41,8 +53,8 @@ function HomePage() {
   }
 
   function handlePageChange(page: number) {
+    pendingScroll.current = true;
     setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
@@ -60,11 +72,7 @@ function HomePage() {
         </div>
       </div>
 
-      <ProductList
-        products={products}
-        loading={loading}
-        error={error}
-      />
+      <ProductList products={products} loading={loading} error={error} />
 
       <Pagination
         currentPage={currentPage}
