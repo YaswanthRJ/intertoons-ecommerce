@@ -15,7 +15,7 @@ function Header({ onSearch }: HeaderProps) {
         <Link
           to="/"
           aria-label="Go to the home page"
-          className="shrink-0 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          className="shrink-0 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700"
         >
           ShopDemo
         </Link>
@@ -28,7 +28,7 @@ function Header({ onSearch }: HeaderProps) {
           <Link
             to="/"
             aria-label="Go to the home page"
-            className="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600"
           >
             Home
           </Link>
@@ -36,7 +36,7 @@ function Header({ onSearch }: HeaderProps) {
           <Link
             to="/cart"
             aria-label={`View cart${cartCount > 0 ? `, ${cartCount} item${cartCount === 1 ? '' : 's'}` : ''}`}
-            className="relative flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            className="relative flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600"
           >
             <span>Cart</span>
             {cartCount > 0 && (
