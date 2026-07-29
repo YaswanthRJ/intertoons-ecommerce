@@ -15,9 +15,14 @@ function Header({ onSearch }: HeaderProps) {
         <Link
           to="/"
           aria-label="Go to the home page"
-          className="shrink-0 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700"
+          className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700"
         >
-          ShopDemo
+          <img
+            src="/product-logo.png"
+            alt="ShopDemo logo"
+            className="h-9 w-auto object-contain"
+          />
+          <span>ShopDemo</span>
         </Link>
 
         <div className="hidden max-w-xl flex-1 md:block">

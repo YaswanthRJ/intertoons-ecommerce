@@ -29,8 +29,8 @@ A simple e-commerce product listing app built with React and TypeScript on the f
 
 ## Live Links
 
-- Frontend: https://your-frontend-url.netlify.app
-- Backend: https://your-backend-url.onrender.com
+- Frontend: https://ecommercefrontend-15zn.onrender.com
+- Backend: https://ecommerce-backend-9bux.onrender.com
 
 
 ## Setup Instructions
