@@ -9,6 +9,10 @@ const app: Application = express();
 app.use(express.json());
 app.use(cors());
 
+app.get('/api/health', (_req, res) => {
+  res.status(200).json({ status: 'ok' });
+});
+
 app.use('/api/products', productRoutes);
 app.use('/api/categories', categoryRoutes);
 
