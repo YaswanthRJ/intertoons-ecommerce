@@ -3,9 +3,13 @@ import {
   useContext,
   useEffect,
   useReducer,
+  useState,
   type ReactNode,
 } from 'react';
 import type { Product } from '../dtos/productDto';
+import CartToastViewport, {
+  type ToastItem,
+} from '../components/CartToastViewport';
 import {
   cartReducer,
   type CartAction,
@@ -58,6 +62,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     undefined,
     loadInitialState
   );
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
 
   useEffect(() => {
     try {
@@ -93,12 +98,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  function showToast(message: string) {
+    const id = `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+    setToasts((currentToasts) => {
+      const nextToasts = [...currentToasts, { id, message }];
+      return nextToasts.slice(-3);
+    });
+
+    window.setTimeout(() => {
+      setToasts((currentToasts) =>
+        currentToasts.filter((toast) => toast.id !== id)
+      );
+    }, 3000);
+  }
+
   function addToCart(product: Product) {
     dispatch({ type: 'ADD_TO_CART', payload: product });
+    showToast(`${product.name} added to cart`);
   }
 
   function removeFromCart(id: string) {
     dispatch({ type: 'REMOVE_FROM_CART', payload: { id } });
+    showToast('Item removed from cart');
   }
 
   function updateQuantity(id: string, quantity: number) {
@@ -106,10 +128,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       type: 'UPDATE_QUANTITY',
       payload: { id, quantity },
     });
+    showToast('Cart updated');
   }
 
   function clearCart() {
     dispatch({ type: 'CLEAR_CART' });
+    showToast('Cart cleared');
   }
 
   const cartTotal = state.cartItems.reduce(
@@ -133,7 +157,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <CartContext.Provider value={value}>{children}</CartContext.Provider>
+    <CartContext.Provider value={value}>
+      {children}
+      <CartToastViewport
+        toasts={toasts}
+        onDismiss={(id) =>
+          setToasts((currentToasts) =>
+            currentToasts.filter((toast) => toast.id !== id)
+          )
+        }
+      />
+    </CartContext.Provider>
   );
 }
 
