@@ -53,10 +53,12 @@ function ProductCard({ product }: ProductCardProps) {
           </span>
 
           <button
+            type="button"
             onClick={handleCartAction}
-            aria-label={isInCart ? 'Remove from cart' : 'Add to cart'}
+            aria-label={isInCart ? `Remove ${product.name} from cart` : `Add ${product.name} to cart`}
+            aria-pressed={isInCart}
             title={isInCart ? 'Remove from cart' : 'Add to cart'}
-            className={`rounded-lg p-2 transition-colors ${isInCart
+            className={`rounded-lg p-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${isInCart
                 ? 'bg-red-100 text-red-700 hover:bg-red-200'
                 : 'bg-indigo-600 text-white hover:bg-indigo-700'
               }`}

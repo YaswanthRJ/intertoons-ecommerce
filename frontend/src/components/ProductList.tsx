@@ -12,7 +12,7 @@ const SKELETON_COUNT = 8;
 function ProductList({ products, loading, error }: ProductListProps) {
   if (loading) {
     return (
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4">
+      <div role="status" aria-live="polite" aria-busy="true" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4">
         {Array.from({ length: SKELETON_COUNT }).map((_, i) => (
           <div
             key={i}
@@ -33,7 +33,7 @@ function ProductList({ products, loading, error }: ProductListProps) {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center py-20">
+      <div role="alert" className="flex items-center justify-center py-20">
         <p className="text-sm text-red-500">{error}</p>
       </div>
     );
@@ -42,7 +42,9 @@ function ProductList({ products, loading, error }: ProductListProps) {
   if (products.length === 0) {
     return (
       <div className="flex items-center justify-center py-20">
-        <p className="text-sm text-gray-500">No products found.</p>
+        <p className="text-sm text-gray-500" role="status">
+          No products found.
+        </p>
       </div>
     );
   }

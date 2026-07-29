@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import useDebounce from '../hooks/useDebounce';
 
 interface SearchBarProps {
@@ -9,9 +9,9 @@ function SearchBar({ onSearch }: SearchBarProps) {
   const [value, setValue] = useState<string>('');
   const debouncedValue = useDebounce(value, 300);
 
-  useState(() => {
+  useEffect(() => {
     onSearch(debouncedValue);
-  });
+  }, [debouncedValue, onSearch]);
 
   function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
     setValue(e.target.value);
@@ -20,6 +20,9 @@ function SearchBar({ onSearch }: SearchBarProps) {
 
   return (
     <div className="relative w-full">
+      <label htmlFor="search-products" className="sr-only">
+        Search products
+      </label>
       <svg
         className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
         fill="none"
@@ -34,12 +37,14 @@ function SearchBar({ onSearch }: SearchBarProps) {
         />
       </svg>
       <input
-        id='searchinput'
-        type="text"
+        id="search-products"
+        type="search"
         value={value}
         onChange={handleChange}
         placeholder="Search products..."
-        className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+        autoComplete="off"
+        aria-label="Search products"
+        className="w-full rounded-lg border border-gray-300 bg-white py-2 pl-9 pr-3 text-sm text-gray-900 placeholder-gray-400 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
       />
     </div>
   );

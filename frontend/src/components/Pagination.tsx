@@ -35,11 +35,13 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
   }
 
   return (
-    <div className="flex items-center justify-center gap-2 py-8">
+    <nav aria-label="Pagination" className="flex items-center justify-center gap-2 py-8">
       <button
+        type="button"
         onClick={handlePrev}
         disabled={currentPage === 1}
-        className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+        aria-label="Go to previous page"
+        className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Prev
       </button>
@@ -47,8 +49,11 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
       {pages.map((page) => (
         <button
           key={page}
+          type="button"
           onClick={() => onPageChange(page)}
-          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+          aria-current={page === currentPage ? 'page' : undefined}
+          aria-label={`Go to page ${page}`}
+          className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
             page === currentPage
               ? 'bg-indigo-600 text-white'
               : 'border border-gray-300 text-gray-700 hover:bg-gray-50'
@@ -59,13 +64,15 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
       ))}
 
       <button
+        type="button"
         onClick={handleNext}
         disabled={currentPage === totalPages}
-        className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+        aria-label="Go to next page"
+        className="rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
       >
         Next
       </button>
-    </div>
+    </nav>
   );
 }
 

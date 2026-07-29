@@ -14,7 +14,8 @@ function Header({ onSearch }: HeaderProps) {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="shrink-0 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700"
+          aria-label="Go to the home page"
+          className="shrink-0 text-xl font-bold tracking-tight text-indigo-600 transition-colors hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
         >
           ShopDemo
         </Link>
@@ -23,17 +24,19 @@ function Header({ onSearch }: HeaderProps) {
           <SearchBar onSearch={onSearch} />
         </div>
 
-        <nav className="flex shrink-0 items-center gap-6">
+        <nav aria-label="Primary" className="flex shrink-0 items-center gap-6">
           <Link
             to="/"
-            className="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600"
+            aria-label="Go to the home page"
+            className="text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             Home
           </Link>
 
           <Link
             to="/cart"
-            className="relative flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600"
+            aria-label={`View cart${cartCount > 0 ? `, ${cartCount} item${cartCount === 1 ? '' : 's'}` : ''}`}
+            className="relative flex items-center gap-1.5 text-sm font-medium text-gray-700 transition-colors hover:text-indigo-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
           >
             <span>Cart</span>
             {cartCount > 0 && (

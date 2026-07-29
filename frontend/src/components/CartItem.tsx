@@ -39,20 +39,24 @@ function CartItem({ item, onRemove, onUpdateQuantity }: CartItemProps) {
         <p className="text-sm text-gray-500">${item.price.toFixed(2)}</p>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2" role="group" aria-label={`Quantity for ${item.name}`}>
         <button
+          type="button"
           onClick={handleDecrease}
           disabled={item.quantity <= 1}
-          className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          aria-label={`Decrease quantity for ${item.name}`}
+          className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
         >
           −
         </button>
-        <span className="w-6 text-center text-sm font-medium text-gray-900">
+        <span className="w-6 text-center text-sm font-medium text-gray-900" aria-live="polite">
           {item.quantity}
         </span>
         <button
+          type="button"
           onClick={handleIncrease}
-          className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50"
+          aria-label={`Increase quantity for ${item.name}`}
+          className="flex h-7 w-7 items-center justify-center rounded-md border border-gray-300 text-gray-600 hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
         >
           +
         </button>
@@ -63,8 +67,10 @@ function CartItem({ item, onRemove, onUpdateQuantity }: CartItemProps) {
       </span>
 
       <button
+        type="button"
         onClick={handleRemove}
-        className="text-sm font-medium text-red-500 hover:text-red-600"
+        aria-label={`Remove ${item.name} from cart`}
+        className="text-sm font-medium text-red-500 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:ring-offset-2"
       >
         <Trash2 className="h-5 w-5" />
       </button>
