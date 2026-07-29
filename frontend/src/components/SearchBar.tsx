@@ -19,7 +19,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
   }
 
   return (
-    <div className="relative w-full sm:w-72">
+    <div className="relative w-full">
       <svg
         className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
         fill="none"
@@ -34,6 +34,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
         />
       </svg>
       <input
+        id='searchinput'
         type="text"
         value={value}
         onChange={handleChange}

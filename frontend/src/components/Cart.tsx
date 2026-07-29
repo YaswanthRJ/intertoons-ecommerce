@@ -20,24 +20,26 @@ function Cart() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <h1 className="mb-6 text-2xl font-bold text-gray-900">Your Cart</h1>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-        {cartItems.map((item) => (
-          <CartItem
-            key={item.id}
-            item={item}
-            onRemove={removeFromCart}
-            onUpdateQuantity={updateQuantity}
-          />
-        ))}
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
+          {cartItems.map((item) => (
+            <CartItem
+              key={item.id}
+              item={item}
+              onRemove={removeFromCart}
+              onUpdateQuantity={updateQuantity}
+            />
+          ))}
 
-        <div className="flex items-center justify-between pt-6">
-          <span className="text-lg font-semibold text-gray-900">Total</span>
-          <span className="text-lg font-bold text-indigo-600">
-            ${cartTotal.toFixed(2)}
-          </span>
+          <div className="flex items-center justify-between pt-6">
+            <span className="text-lg font-semibold text-gray-900">Total</span>
+            <span className="text-lg font-bold text-indigo-600">
+              ${cartTotal.toFixed(2)}
+            </span>
+          </div>
         </div>
       </div>
     </div>
