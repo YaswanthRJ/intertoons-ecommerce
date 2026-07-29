@@ -1,23 +1,27 @@
 # ShopDemo E-Commerce Store
 
-A simple e-commerce product listing app built with React and TypeScript on the frontend, and a MongoDB-backed API on the backend. The app lets users browse products, filter and sort them, search by name, add items to a cart, and view a live cart total.
+ShopDemo is a full-stack e-commerce website built with React and TypeScript on the frontend and an Express + MongoDB backend. The app supports browsing seeded products, searching by name, filtering by category, sorting by price or name, paginating results, and managing a cart with persisted local storage and toast feedback.
 
-## Tech Stack
+## Current Tech Stack
 
-- Frontend: React, TypeScript, Vite, Tailwind CSS
-- Backend: Node.js, Express, TypeScript
+- Frontend: React 19, TypeScript 6, Vite 8, React Router, Axios, Tailwind CSS 4, Vitest
+- Backend: Node.js, Express, TypeScript, Mongoose, CORS, dotenv
 - Database: MongoDB
 
 ## Project Structure
 
-- frontend: React + Vite application
-- backend: Express + TypeScript API with MongoDB
+- frontend/: Vite + React application with pages, components, hooks, services, and cart context
+- backend/: Express + TypeScript API with routes, controllers, services, MongoDB models, and seed data
 
 ## Live Links
 
 - Frontend: https://ecommercefrontend-15zn.onrender.com
 - Backend: https://ecommerce-backend-9bux.onrender.com
 
+## Prerequisites
+
+- Node.js 18 or newer
+- A running MongoDB instance (local or remote)
 
 ## Setup Instructions
 
@@ -54,7 +58,7 @@ Start the backend server:
 npm run dev
 ```
 
-The API will run at:
+The API will be available at:
 
 ```text
 http://localhost:5000/api
@@ -85,6 +89,26 @@ The app will run at:
 http://localhost:5173
 ```
 
+## Available Scripts
+
+### Backend
+
+```bash
+npm run dev     # start the API with ts-node-dev
+npm run build   # compile TypeScript to dist/
+npm run seed    # clear existing products and insert sample seed data
+npm start       # start the compiled build from dist/
+```
+
+### Frontend
+
+```bash
+npm run dev     # start the Vite development server
+npm run build   # build the production bundle
+npm run preview # preview the production build locally
+npm run test    # run Vitest tests
+```
+
 ## API Documentation
 
 ### Base URL
@@ -93,7 +117,26 @@ http://localhost:5173
 http://localhost:5000/api
 ```
 
-### 1. Get all products
+### Health check
+
+- Method: `GET`
+- Endpoint: `/health`
+
+Example:
+
+```bash
+curl http://localhost:5000/api/health
+```
+
+Response:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+### Get products
 
 - Method: `GET`
 - Endpoint: `/products`
@@ -101,8 +144,8 @@ http://localhost:5000/api
 #### Query Parameters
 
 - `category` (optional): filter by category name
-- `search` (optional): search products by name
-- `sort` (optional): sorting option
+- `search` (optional): case-insensitive search by product name
+- `sort` (optional): one of
   - `price_asc`
   - `price_desc`
   - `name_asc`
@@ -110,13 +153,13 @@ http://localhost:5000/api
 - `page` (optional): page number, default `1`
 - `limit` (optional): items per page, default `12`
 
-#### Example
+Example:
 
 ```bash
 curl "http://localhost:5000/api/products?category=electronics&sort=price_asc&page=1&limit=8"
 ```
 
-#### Response
+Response shape:
 
 ```json
 {
@@ -136,12 +179,12 @@ curl "http://localhost:5000/api/products?category=electronics&sort=price_asc&pag
 }
 ```
 
-### 2. Get all categories
+### Get categories
 
 - Method: `GET`
 - Endpoint: `/categories`
 
-#### Response
+Response:
 
 ```json
 [
@@ -153,15 +196,15 @@ curl "http://localhost:5000/api/products?category=electronics&sort=price_asc&pag
 ]
 ```
 
-## How the App Works
+## Current App Features
 
-1. The frontend fetches products from the backend.
-2. Users can search, filter, sort, and paginate the product list.
-3. Clicking “Add to Cart” updates the cart state.
-4. The header shows the number of items in the cart and links to the cart page.
-5. The cart page displays the selected products and calculates the total price.
+1. Product listing with category filters, sorting, and pagination
+2. Search bar for filtering products by name
+3. Add-to-cart interactions with cart toast notifications
+4. Cart page with quantity updates and total price calculation
+5. Cart state persistence in browser local storage
 
 ## Notes
 
-- The database is seeded with sample products using the backend seed script.
-- The app is designed to be simple and beginner-friendly while demonstrating core e-commerce UI and API interactions.
+- The backend seed script clears existing products and inserts a curated set of sample products.
+- The API will fail to start properly if MongoDB is unavailable or if the `MONGODB_URI` is invalid.
