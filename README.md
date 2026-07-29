@@ -8,20 +8,6 @@ A simple e-commerce product listing app built with React and TypeScript on the f
 - Backend: Node.js, Express, TypeScript
 - Database: MongoDB
 
-## Features
-
-- [x] Product listing grid with image, name, description, and price
-- [x] Add-to-cart functionality
-- [x] Cart summary with item count and total price
-- [x] Search products by name
-- [x] Category filtering
-- [x] Sorting by price/name
-- [x] Pagination for product results
-- [x] Responsive UI
-- [x] Optional: search bar in the header
-- [x] Optional: cart badge in the navigation
-
-
 ## Project Structure
 
 - frontend: React + Vite application
